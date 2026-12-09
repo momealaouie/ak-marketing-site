@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="only light">
+  <title>Clients | AK Media</title>
+  <meta name="description" content="A client of AK Media: when they joined, their results and the films we made together.">
+  <meta property="og:image" content="https://www.akmediaz.com/assets/og.jpg">
+  <!-- Served at /clients/<slug> (vercel.json rewrite), so every path is root-absolute -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="brand">
+      <img src="/assets/logo-168.png" alt="AK Media logo" class="brand-logo">
+      <span class="brand-name">AK&nbsp;MEDIA</span>
+    </a>
+    <nav class="site-nav">
+      <button type="button" class="lang-toggle" id="langToggle" aria-label="Byt språk / Switch language"></button>
+      <a href="/#contact" class="nav-cta" data-en="Contact us" data-sv="Kontakta oss">Contact us</a>
+    </nav>
+  </header>
+
+  <!-- Filled by client.js from CLIENTS in data.js -->
+  <main id="clientPage"></main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <a href="/">akmediaz.com</a>
+        <div class="footer-legal">
+          <a href="/privacy.html" data-en="Privacy policy" data-sv="Integritetspolicy">Privacy policy</a>
+          <a href="/terms.html" data-en="Terms of use" data-sv="Användarvillkor">Terms of use</a>
+          <p class="footer-copy">© 2026 AK Media</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/data.js"></script>
+  <script src="/client.js"></script>
+  <!-- After client.js: shows every data-en / data-sv text in the visitor's language -->
+  <script src="/legal.js"></script>
+</body>
+</html>

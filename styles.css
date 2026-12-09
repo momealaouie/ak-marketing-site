@@ -623,6 +623,106 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
 
 .footer-copy { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; opacity: 0.8; }
 
+/* ---------------- Personal branding ---------------- */
+.personal-brand { background: var(--off-white); color: var(--navy); padding: 100px 0; }
+
+.pb-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
+
+.pb-text { max-width: 460px; margin: 24px 0 14px; font-size: 1.1rem; }
+.pb-own { font-weight: 700; margin-bottom: 32px; }
+
+/* Ghost button for light sections */
+.btn-ghost-dark { background: transparent; color: var(--navy); border: 1px solid rgba(20, 24, 28, 0.35); }
+.btn-ghost-dark:hover { border-color: var(--green); color: var(--green); }
+
+/* Results card, laid out like AK Media's "Results" stories:
+   proof screenshot on the left, the numbers stacked on the right.
+   Also used on the client pages. The top bar reuses .reel-bar. */
+.case { background: var(--green); color: var(--white); border: 1px solid rgba(20, 24, 28, 0.15); }
+
+.case-body {
+  display: grid; grid-template-columns: minmax(0, 210px) 1fr;
+  gap: 32px; align-items: center; padding: 28px;
+}
+
+/* Screenshots are small originals: never draw them wider than 210px */
+.case-proof { display: block; width: 100%; height: auto; border: 1px solid rgba(255, 255, 255, 0.25); }
+
+.case-stats { list-style: none; }
+.case-stats li {
+  display: flex; align-items: baseline; gap: 14px;
+  padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+.case-stats li:last-child { border-bottom: none; }
+.case-stats strong { flex-shrink: 0; width: 5.4ch; font-size: 1.9rem; line-height: 1.1; }
+.case-stats span { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.9; }
+
+.case-foot {
+  padding: 18px 28px; border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: clamp(1.6rem, 3.4vw, 2.4rem); font-weight: 700; line-height: 1; text-transform: uppercase;
+}
+
+/* "Client since" line on the client cards */
+.client-since {
+  font-size: 0.68rem; font-weight: 500; color: var(--green-light);
+  text-transform: uppercase; letter-spacing: 0.1em;
+}
+
+/* ---------------- Client pages (client.html) ---------------- */
+.client-hero { background: var(--navy); padding: 56px 0 88px; }
+
+.client-back {
+  display: inline-block; margin-bottom: 40px; padding-bottom: 2px;
+  color: var(--green-light); text-decoration: none; border-bottom: 1px solid currentColor;
+  font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em;
+}
+.client-back:hover { color: var(--white); }
+
+.client-head { display: grid; grid-template-columns: 300px 1fr; gap: 48px; align-items: center; }
+
+.client-head-logo { aspect-ratio: 4 / 3; background: #0A0A0A; border: 1px solid rgba(255, 255, 255, 0.12); }
+.client-head-logo.light { background: var(--white); }
+.client-head-logo img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 28px; }
+.client-head-logo img.zoom { object-fit: cover; padding: 0; }
+.client-head-logo img.raise { object-position: 50% 20%; }
+
+.client-hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 0.95; text-transform: uppercase; }
+
+.client-facts { display: flex; flex-wrap: wrap; gap: 16px 48px; margin: 28px 0 32px; }
+.client-facts dt {
+  margin-bottom: 4px; font-size: 0.72rem; color: var(--green-light);
+  text-transform: uppercase; letter-spacing: 0.14em;
+}
+.client-facts dd { font-size: 1.15rem; font-weight: 700; }
+
+.client-results { background: var(--off-white); color: var(--navy); padding: 90px 0; }
+.client-results h2 { margin-bottom: 32px; }
+.client-results .case, .client-review { max-width: 760px; }
+.client-review { margin-top: 20px; color: var(--white); }
+.client-review p { font-size: 1.05rem; }
+
+.client-work h2 { margin-bottom: 32px; }
+/* Few cards per client: let each card keep its own height instead of stretching to the row */
+.client-work .video-grid { align-items: start; }
+
+.client-cta .contact-sub { margin: 16px 0 32px; }
+
+@media (max-width: 900px) {
+  .pb-grid { grid-template-columns: 1fr; gap: 40px; }
+  .client-head { grid-template-columns: 1fr; gap: 32px; }
+  .client-head-logo { max-width: 320px; }
+}
+
+@media (max-width: 560px) {
+  .personal-brand, .client-results { padding: 60px 0; }
+  .client-hero { padding: 36px 0 56px; }
+  .client-back { margin-bottom: 28px; }
+  .case-body { grid-template-columns: 1fr; gap: 20px; padding: 20px; }
+  .case-proof { max-width: 210px; margin: 0 auto; }
+  .case-stats strong { font-size: 1.6rem; }
+  .case-foot { padding: 16px 20px; }
+}
+
 /* ---------------- Legal pages (privacy.html, terms.html) ---------------- */
 .legal { background: var(--off-white); color: var(--navy); padding: 80px 0 100px; }
 .legal .container { max-width: 760px; }

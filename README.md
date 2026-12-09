@@ -6,11 +6,14 @@ Static website for a film production & marketing agency. Sharp corners, premium 
 
 | File | Contents |
 |------|----------|
-| `index.html` | The whole page: hero (reviews + results + featured clients) → keyword marquee → about (journey timeline + how we work) → selected work tabs → FAQ → contact form |
+| `index.html` | The whole page: hero → keyword marquee → personal branding (@akrameen6 case) → results (stats + reviews + featured clients) → about (journey timeline + how we work) → selected work tabs → FAQ → contact form |
+| `data.js` | The video list and the client list, shared by the home page and the client pages |
+| `client.html`, `client.js` | One page per client at `/clients/<slug>`: year they joined, results, review, videos. Built from `CLIENTS` in `data.js` |
+| `vercel.json` | Sends every `/clients/<slug>` URL to `client.html` |
 | `styles.css` | All styling. `border-radius: 0 !important` globally — sharp corners everywhere |
-| `script.js` | Video list, tabs, scroll reveal animations, animated stats, form validation |
+| `script.js` | Translations, client cards, video tabs, scroll reveal animations, animated stats, form validation |
 | `privacy.html`, `terms.html` | Privacy policy and terms of use, EN + SV in one page each |
-| `legal.js` | Language switch for the legal pages (reads the same `lang` the main page saves) |
+| `legal.js` | Language switch for the legal pages and client pages (reads the same `lang` the main page saves) |
 | `404.html` | Custom "page not found" — Vercel serves it for any missing URL, so its paths are root-absolute |
 | `robots.txt`, `sitemap.xml` | For search engines — add any new page to the sitemap |
 | `favicon.ico`, `apple-touch-icon.png` | Browser tab icon and iPhone home-screen icon |
@@ -19,17 +22,18 @@ Static website for a film production & marketing agency. Sharp corners, premium 
 | `assets/og.jpg` | Link preview image (1200×630) shown when the site is shared |
 | `assets/fonts/` | Space Grotesk, self-hosted — no request to Google Fonts |
 | `assets/videos/` | Put video files here |
+| `assets/results/` | Screenshots that prove the numbers (Instagram/TikTok profiles) |
 
 ## Editing content
 
 ### Videos (only selected work is shown)
-Open `script.js` and edit the `VIDEOS` list at the top:
+Open `data.js` and edit the `VIDEOS` list:
 
 ```js
-{ title: "Launch campaign", category: "reels", src: "assets/videos/launch.mp4" },
+{ title: "Launch campaign", category: "reels", client: "excite", src: "assets/videos/launch.mp4" },
 ```
 
-`src: null` shows a placeholder until the file exists. Categories: `reels`, `ads`, `brand`.
+`src: null` shows a placeholder until the file exists. Categories: `reels`, `commercial`, `bts`. `client` (optional) is a client slug, so the video also shows on that client's page.
 
 ### Contact form
 The form posts to [FormSubmit](https://formsubmit.co) and delivers submissions to the email address in the form `action` in `index.html` — no account needed. **The first submission triggers a one-time activation email to that address; click the link in it to start receiving messages.** To change the recipient, edit the address in the `action` attribute. After activation, FormSubmit emails you a random alias string you can use in the `action` instead of the plain address to keep it out of the page source.
@@ -41,8 +45,11 @@ The email uses FormSubmit's **box** template (`_template=box`). Do not switch ba
 ### Stats & reviews
 Edit directly in `index.html` (the `#results` section).
 
-### Featured clients
-Edit the `.clients-grid` cards in `index.html`. Swap the initials `<span class="client-logo">` for `<img class="client-logo" src="assets/clients/name.png" alt="...">` when you have real logo files.
+### Featured clients and client pages
+Edit the `CLIENTS` list in `data.js`. Each entry becomes a card in the featured clients grid and a page at `/clients/<slug>` with the year they joined (`since`), their `results` (numbers plus a proof screenshot in `assets/results/`), their `review` and every video in `VIDEOS` tagged with their slug. Leave out `results` and `review` until there are real ones. Logo files go in `assets/clients/`; if a file is missing the card shows the client's initials. Add new client URLs to `sitemap.xml`.
+
+### Personal branding
+The @akrameen6 case (numbers and profile screenshot) is in the `#personal-brand` section of `index.html`; its text is in `script.js` under the `pb.` keys.
 
 ### Socials
 Instagram & TikTok are linked in the selected-work section and the contact section; the footer's Community column also includes LinkedIn:

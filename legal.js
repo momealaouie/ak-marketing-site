@@ -1,6 +1,6 @@
 /* ================================================================
-   AK Media — legal pages (privacy.html, terms.html)
-   Shows the article in the visitor's language: the same "lang" value
+   AK Media — legal pages (privacy.html, terms.html) and client pages
+   (client.html). Shows the text in the visitor's language: the same "lang" value
    script.js saves on the main page, switched with the same flag button.
    Elements with data-en / data-sv get their text swapped.
    ================================================================ */

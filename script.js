@@ -2,35 +2,7 @@
    AK Media — page logic
    ================================================================ */
 
-/* ----------------------------------------------------------------
-   VIDEO LIST — edit here!
-   Only selected videos are shown on the site. Drop the video file
-   in assets/videos/ and set its path as "src". Leave src as null
-   to show a placeholder until the file is in place.
-   category: "commercial" | "interviews" | "location"
-   ---------------------------------------------------------------- */
-const VIDEOS = [
-  // Reels (portrait, cars & vertical edits)
-  { title: "Däckcentrum, Porsche 718 Spyder", category: "reels", src: "assets/videos/porsche-dackcentrum.mp4" },
-  { title: "Tom Auto AB, Mercedes-AMG C63", category: "reels", src: "assets/videos/tomauto-c63.mp4" },
-  { title: "Däckcentrum, Range Rover", category: "reels", src: "assets/videos/rangerover-reel.mp4" },
-  { title: "Venedig, Reklamvideo", category: "reels", src: "assets/videos/helsingborg-reel.mp4" },
-  // Commercial shoots (landscape, rendered as wide 16:9 cards)
-  { title: "Däckcentrum, Car & wheels", category: "commercial", src: "assets/videos/custom-wheels.mp4", wide: true },
-  { title: "Halmstad University, International department", category: "commercial", src: "assets/videos/hh-campus-aerial.mp4", wide: true },
-  { title: "Ademi AB, Client interview", category: "commercial", src: "assets/videos/industrial-aerial.mp4", wide: true },
-  { title: "Däckcentrum, Reklamfilm", category: "commercial", src: "assets/videos/helsingborg-cityfilm.mp4", wide: true },
-  // BTS
-  { title: "Däckcentrum, Premium Wheel & Tire", category: "bts", src: "assets/videos/dackcentrum-showroom.mp4" },
-  { title: "Däckcentrum, Premium Wheel & Tire", category: "bts", src: "assets/videos/dackcentrum-wheels.mp4" },
-  { title: "Ademi AB, In studio", category: "bts", src: "assets/hero.mp4" },
-  { title: "IBJJF, European Championship", category: "bts", src: "assets/videos/sports-event.mp4" },
-];
-
-const CATEGORY_LABELS = {
-  en: { reels: "Reels", commercial: "Commercial shoots", bts: "BTS", soon: "Coming soon" },
-  sv: { reels: "Reels", commercial: "Reklamfilm", bts: "BTS", soon: "Kommer snart" },
-};
+/* Videos and clients are listed in data.js (loaded before this file) */
 
 /* ----------------------------------------------------------------
    I18N — all site copy in English and Swedish.
@@ -38,11 +10,19 @@ const CATEGORY_LABELS = {
    ---------------------------------------------------------------- */
 const I18N = {
   en: {
-    "nav.results": "Results", "nav.about": "About", "nav.work": "Work", "nav.contact": "Contact us",
+    "nav.brand": "Personal brand", "nav.results": "Results", "nav.about": "About", "nav.work": "Work", "nav.contact": "Contact us",
     "hero.eyebrow": "Film production &amp; marketing",
     "hero.title": 'We make<br>brands<br><span class="accent">move.</span>',
-    "hero.sub": "We produce films for businesses and make them perform across social media and commercial campaigns",
+    "hero.sub": "We build personal brands and produce films for businesses, made to perform on social media and in commercial campaigns",
     "hero.cta1": "Contact us", "hero.cta2": "See selected work",
+    "pb.eyebrow": "Personal branding", "pb.title": "We build<br>personal brands.",
+    "pb.text": "For people who want to grow their name on Instagram and TikTok. We plan your content, film it, edit it and test what works. Then we make more of it.",
+    "pb.own": "We tested it on our own account first.",
+    "pb.cta1": "Build my brand", "pb.cta2": "See @akrameen6",
+    "pb.days": "days", "pb.tested": "videos tested", "pb.followers": "followers",
+    "pb.reel": "views on a single reel", "pb.monthly": "views per month",
+    "pb.spend.v": "$0", "pb.spend": "ad spend", "pb.organic": "100% organic.",
+    "clients.since": "Client since",
     "results.eyebrow": "Results", "results.title": "Results that speak<br>for themselves.",
     "stats.films": "Films produced", "stats.views": "Views generated",
     "stats.brands": "Brands worked with", "stats.roas": "Average ROAS",
@@ -96,11 +76,19 @@ const I18N = {
     "footer.privacy": "Privacy policy", "footer.terms": "Terms of use",
   },
   sv: {
-    "nav.results": "Resultat", "nav.about": "Om oss", "nav.work": "Arbeten", "nav.contact": "Kontakta oss",
+    "nav.brand": "Personal brand", "nav.results": "Resultat", "nav.about": "Om oss", "nav.work": "Arbeten", "nav.contact": "Kontakta oss",
     "hero.eyebrow": "Filmproduktion &amp; marknadsföring",
     "hero.title": 'Vi sätter<br>varumärken<br><span class="accent">i rörelse.</span>',
-    "hero.sub": "Vi producerar film åt företag och ser till att den levererar på sociala medier och på kommersiell nivå.",
+    "hero.sub": "Vi bygger personliga varumärken och producerar film åt företag, gjord för att leverera på sociala medier och på kommersiell nivå.",
     "hero.cta1": "Kontakta oss", "hero.cta2": "Se utvalda arbeten",
+    "pb.eyebrow": "Personal branding", "pb.title": "Vi bygger<br>personliga varumärken.",
+    "pb.text": "För dig som vill växa på Instagram och TikTok. Vi planerar ditt innehåll, filmar, klipper och testar vad som funkar. Sen gör vi mer av det.",
+    "pb.own": "Vi testade det på vårt eget konto först.",
+    "pb.cta1": "Bygg mitt varumärke", "pb.cta2": "Se @akrameen6",
+    "pb.days": "dagar", "pb.tested": "testade videor", "pb.followers": "följare",
+    "pb.reel": "visningar på en enda reel", "pb.monthly": "visningar per månad",
+    "pb.spend.v": "0 kr", "pb.spend": "i annonsbudget", "pb.organic": "100% organiskt.",
+    "clients.since": "Kund sedan",
     "results.eyebrow": "Resultat", "results.title": "Resultat som talar<br>för sig själva.",
     "stats.films": "Producerade filmer", "stats.views": "Genererade visningar",
     "stats.brands": "Varumärken vi jobbat med", "stats.roas": "Genomsnittlig ROAS",
@@ -328,6 +316,25 @@ function renderVideos(category) {
     revealObserver.observe(card);
   });
 }
+
+/* ---------------- Featured clients: cards from CLIENTS in data.js ----------------
+   Each card opens the client's own page (/clients/<slug>, see vercel.json) */
+function renderClients() {
+  document.querySelectorAll("[data-clients]").forEach((grid) => {
+    CLIENTS.filter((c) => c.group === grid.dataset.clients).forEach((c) => {
+      const card = document.createElement("a");
+      card.className = "client-card reveal" + (c.light ? " light" : "");
+      card.href = `/clients/${c.slug}`;
+      card.innerHTML = `
+        <span class="client-name">${c.name}</span>
+        <img class="client-logo-img ${c.logoClass || ""}" src="${c.logo}" alt="${c.name} logo" loading="lazy">
+        <span class="client-since"><span data-i18n="clients.since">Client since</span> ${c.since}</span>`;
+      grid.appendChild(card);
+      revealObserver.observe(card);
+    });
+  });
+}
+renderClients();
 
 /* ---------------- Tabs ---------------- */
 document.querySelectorAll(".tab").forEach((tab) => {
